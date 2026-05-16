@@ -1,0 +1,22 @@
+{
+  "name": "actc-gas-safety-grid",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-grade industrial IoT dashboard framework for ACTC Gas Safety Grid",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace packages/shared && npm run dev --workspace backend",
+    "dev:frontend": "npm run build --workspace packages/shared && npm run dev --workspace frontend",
+    "dev:backend": "npm run build --workspace packages/shared && npm run dev --workspace backend",
+    "build": "npm run build --workspace packages/shared && npm run build --workspace backend && npm run build --workspace frontend",
+    "lint": "npm run lint --workspace backend && npm run lint --workspace frontend",
+    "typecheck": "npm run typecheck --workspace packages/shared && npm run typecheck --workspace backend && npm run typecheck --workspace frontend"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
